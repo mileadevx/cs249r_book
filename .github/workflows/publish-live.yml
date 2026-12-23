@@ -139,7 +139,7 @@ permissions:
 jobs:
   debug-log:
     name: '📋 Debug & Audit Log'
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 5
     if: always()
     
@@ -272,7 +272,7 @@ jobs:
 
   validate-inputs:
     name: '🔍 Validate Inputs'
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 10
     if: github.event.inputs.confirm == 'PUBLISH' && github.event.inputs.testing_mode != 'yes' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/dev')
     outputs:
@@ -393,7 +393,7 @@ jobs:
 
   pre-flight-checks:
     name: '🛫 Pre-Flight Validation'
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 15
     needs: validate-inputs
     if: github.event.inputs.confirm == 'PUBLISH' && github.event.inputs.testing_mode != 'yes'
@@ -530,7 +530,7 @@ jobs:
 
   merge-to-main:
     name: '🔄 Merge to Main'
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 15
     needs: [validate-inputs, pre-flight-checks]
     if: github.event.inputs.confirm == 'PUBLISH' && github.event.inputs.testing_mode != 'yes'
@@ -657,7 +657,7 @@ jobs:
 
   trigger-production-build:
     name: '🚀 Trigger Production Build'
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 10
     needs: merge-to-main
     if: github.event.inputs.confirm == 'PUBLISH' && github.event.inputs.testing_mode != 'yes'
@@ -697,7 +697,7 @@ jobs:
 
   create-tag:
     name: '🏷️ Create Release Tag (Final Step)'
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 10
     needs: [validate-inputs, download-and-deploy-artifacts]
     if: github.event.inputs.confirm == 'PUBLISH' && github.event.inputs.testing_mode != 'yes'
@@ -756,7 +756,7 @@ jobs:
 
   download-and-deploy-artifacts:
     name: '📦 Download Artifacts & Deploy to GitHub Pages'
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 15
     needs: call-production-build
     if: github.event.inputs.confirm == 'PUBLISH' && github.event.inputs.testing_mode != 'yes'
@@ -1081,7 +1081,7 @@ jobs:
 
   generate-release-notes:
     name: '📝 Generate Release Notes'
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 30
     needs: [validate-inputs, download-and-deploy-artifacts]
     if: github.event.inputs.confirm == 'PUBLISH' && github.event.inputs.testing_mode != 'yes'
@@ -1362,7 +1362,7 @@ jobs:
 
   create-release:
     name: '📦 Create GitHub Release'
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 10
     needs: [validate-inputs, generate-release-notes, create-tag]
     if: github.event.inputs.confirm == 'PUBLISH' && github.event.inputs.testing_mode != 'yes'
@@ -1538,7 +1538,7 @@ jobs:
 
   summary:
     name: '📋 Publication Summary'
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 5
     needs: [validate-inputs, create-release]
     if: github.event.inputs.confirm == 'PUBLISH' && github.event.inputs.testing_mode != 'yes'
@@ -1601,7 +1601,7 @@ jobs:
 
   cleanup-on-failure:
     name: '🧹 Cleanup Failed Release'
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 10
     needs: [validate-inputs]
     if: always() && github.event.inputs.confirm == 'PUBLISH' && (failure() || cancelled())
@@ -1701,7 +1701,7 @@ jobs:
 
   cleanup-on-timeout:
     name: '⏰ Cleanup Timed Out Release'
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 10
     needs: [validate-inputs, trigger-production-build]
     if: always() && github.event.inputs.confirm == 'PUBLISH' && (needs.trigger-production-build.result == 'failure' || needs.trigger-production-build.result == 'timeout')
@@ -1832,7 +1832,7 @@ jobs:
 
   testing-mode-summary:
     name: '🧪 Testing Mode Summary'
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 5
     if: github.event.inputs.confirm == 'PUBLISH' && github.event.inputs.testing_mode == 'yes'
     needs: [validate-inputs, call-production-build]
@@ -1873,7 +1873,7 @@ jobs:
 
   fail-validation:
     name: '❌ Validation Failed'
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 5
     if: github.event.inputs.confirm != 'PUBLISH'
     

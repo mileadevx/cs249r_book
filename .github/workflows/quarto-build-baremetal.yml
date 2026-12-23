@@ -953,7 +953,7 @@ jobs:
   collect-outputs:
     name: '📊 Collect Outputs'
     needs: build
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     if: always()
     outputs:
       build_success: ${{ steps.collect.outputs.build_success }}
