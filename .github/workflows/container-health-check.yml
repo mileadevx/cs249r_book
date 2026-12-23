@@ -769,7 +769,7 @@ jobs:
   # Final summary job
   final-summary:
     needs: container-health-check
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     if: always()  # Always run to provide summary
     
     steps:

@@ -79,7 +79,7 @@ jobs:
   # Step 1: Pre-commit validation
   pre-commit:
     name: '🔍 Pre-commit Checks'
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     
     steps:
       - name: 📥 Checkout repository
@@ -132,7 +132,7 @@ jobs:
     name: '🎯 Build Configuration'
     needs: [pre-commit, update-contributors]
     if: always() && needs.pre-commit.result == 'success' && (needs.update-contributors.result == 'success' || needs.update-contributors.result == 'skipped')
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     outputs:
       build_html: ${{ steps.config.outputs.build_html }}
       build_pdf: ${{ steps.config.outputs.build_pdf }}
@@ -262,7 +262,7 @@ jobs:
 
   report-baremetal-pass:
     name: 'Baremetal Build Status'
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     needs: [build-baremetal]
     if: ${{ needs.build-baremetal.result == 'success' }}
     steps:
@@ -273,7 +273,7 @@ jobs:
   collect-results:
     name: '📊 Collect Results'
     needs: [build-config, build-container, build-baremetal]
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     if: always()
     outputs:
       linux_success: ${{ steps.collect.outputs.linux_success }}
@@ -352,7 +352,7 @@ jobs:
     name: '🎯 Validation Summary'
     if: always()
     needs: [pre-commit, build-config, collect-results]
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     
     steps:
       - name: 🎯 Generate validation summary
